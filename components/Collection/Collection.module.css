@@ -1,0 +1,23 @@
+.collection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #121315;
+  color: #E6E6E4;
+}
+
+.collectionContent {
+  text-align: center;
+  padding: 60px;
+}
+
+.collectionTitle {
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
