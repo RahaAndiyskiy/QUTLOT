@@ -1,7 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Collection.module.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type CardKey = 'graphite' | 'navy' | 'oxblood';
 
@@ -25,6 +29,7 @@ export function Collection() {
     navy: { x: -95, y: 150 },
     oxblood: { x: -95, y: 150 },
   });
+  const collectionSectionRef = useRef<HTMLElement | null>(null);
   const defaultRef = useRef<Record<CardKey, { x: number; y: number }>>({
     graphite: { x: -95, y: 150 },
     navy: { x: -95, y: 150 },
@@ -80,6 +85,24 @@ export function Collection() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!collectionSectionRef.current) return;
+
+    const trigger = ScrollTrigger.create({
+      trigger: collectionSectionRef.current,
+      pin: true,
+      pinSpacing: false,
+      start: 'top top',
+      end: '+=380',
+      invalidateOnRefresh: true,
+      refreshPriority: -1,
+    });
+
+    return () => {
+      trigger.kill();
+    };
+  }, []);
+
   const animateBlob = (key: CardKey) => {
     const cell = getCell(key);
     if (!cell) return;
@@ -123,7 +146,7 @@ export function Collection() {
   };
 
   return (
-    <section id="collection-section" className={styles.collection}>
+    <section id="collection-section" ref={collectionSectionRef} className={styles.collection}>
       <div className={styles.collectionContent}>
         <h2 className={styles.collectionTitle}>COLLECTION</h2>
       </div>

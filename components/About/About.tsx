@@ -186,7 +186,7 @@ export function About() {
   }, []);
 
   return (
-    <section className={styles.about} ref={aboutSectionRef}>
+    <section id="about-section" className={styles.about} ref={aboutSectionRef}>
       <div className={styles.aboutTopBar} ref={aboutBarRef}>
         {Array.from({ length: 20 }, (_, index) => (
           <div

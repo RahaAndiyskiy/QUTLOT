@@ -1,5 +1,5 @@
 .collection {
-  min-height: 100vh;
+  min-height: 80vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,6 +8,19 @@
   overflow: hidden;
   background: #121315;
   color: #E6E6E4;
+  z-index: 0;
+}
+
+.collection::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/noise_texture.png');
+  background-repeat: repeat;
+  background-size: 512px 512px;
+  opacity: 0.20;
+  z-index: -1;
 }
 
 .collectionContent {
@@ -127,7 +140,7 @@
 }
 
 .blurShapeGraphite {
-  background: rgba(180, 168, 154, 0.38);
+  background: rgba(74, 75, 77, 0.38);
 }
 
 .blurShapeNavy {
@@ -204,7 +217,7 @@
 .collectionFooterText {
   position: absolute;
   left: 50%;
-  bottom: 3.5rem;
+  bottom: 1.5rem;
   transform: translateX(-50%);
   text-align: center;
   color: #B2A99C;
