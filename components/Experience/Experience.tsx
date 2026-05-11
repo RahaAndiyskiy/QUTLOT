@@ -99,7 +99,7 @@ export function Experience() {
         <SectionIndicator
           triggerId="experience-section"
           start="top top"
-          end="+=700"
+          end="+=900"
         />
       </div>
     </section>

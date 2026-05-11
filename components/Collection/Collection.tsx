@@ -15,11 +15,6 @@ export function Collection() {
     navy: null,
     oxblood: null,
   });
-  const isHoveringRef = useRef<Record<CardKey, boolean>>({
-    graphite: false,
-    navy: false,
-    oxblood: false,
-  });
   const targetRef = useRef<Record<CardKey, { x: number; y: number }>>({
     graphite: { x: -95, y: 150 },
     navy: { x: -95, y: 150 },
@@ -89,7 +84,7 @@ export function Collection() {
     const cell = getCell(key);
     if (!cell) return;
 
-    const lerp = isHoveringRef.current[key] ? 0.06 : 0.045;
+    const lerp = 0.02;
     currentRef.current[key].x += (targetRef.current[key].x - currentRef.current[key].x) * lerp;
     currentRef.current[key].y += (targetRef.current[key].y - currentRef.current[key].y) * lerp;
 
@@ -100,7 +95,6 @@ export function Collection() {
   };
 
   const startAnimation = (key: CardKey) => {
-    isHoveringRef.current[key] = true;
     if (rafRefs.current[key]) return;
     rafRefs.current[key] = requestAnimationFrame(() => animateBlob(key));
   };
@@ -125,7 +119,6 @@ export function Collection() {
   };
 
   const handleMouseLeave = (key: CardKey) => {
-    isHoveringRef.current[key] = false;
     targetRef.current[key] = { ...defaultRef.current[key] };
   };
 

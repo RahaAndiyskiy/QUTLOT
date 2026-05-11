@@ -1,5 +1,5 @@
 .experience {
-  min-height: 900px;
+  min-height: 1000px;
   position: relative;
   padding: 0 60px 120px;
   color: #E6E6E4;
@@ -203,7 +203,7 @@
 
 .photoLabelChine {
   position: absolute;
-  top: 815px;
+  top: 816px;
   left: 265px;
   width: 250px;
   height: 110px;
