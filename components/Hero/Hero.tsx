@@ -193,18 +193,7 @@ export function Hero() {
         },
         1.5
       );
-      scrollTimeline.to(
-        heroVideo,
-        {
-          xPercent: -150,
-          yPercent: -150,
-          scale: 4.5,
-          opacity: 1,
-          ease: 'none',
-          duration: 1,
-        },
-        2.5
-      );
+      
       scrollTimeline.to(
         heroVideo,
         {

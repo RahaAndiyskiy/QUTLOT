@@ -1,8 +1,15 @@
 .experience {
-  min-height: 100vh;
+  min-height: 900px;
   position: relative;
   padding: 0 60px 120px;
   color: #E6E6E4;
+}
+
+.experiencePin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .experienceContent {
@@ -75,27 +82,92 @@
   overflow: hidden;
 }
 
-.fotos img,
-.mol1,
-.black1,
-.white1,
-.chine3 {
-  filter: blur(8px) drop-shadow(0 0 20px rgba(178, 169, 156, 0.35));
+.fotos img {
+  filter: blur(8px);
   transition: filter 0.3s ease;
 }
 
 .fotos img:hover {
-  filter: blur(0) drop-shadow(0 0 20px rgba(178, 169, 156, 0.35));
+  filter: blur(0);
+}
+
+.mol1Wrapper,
+.black1Wrapper,
+.white1Wrapper,
+.chine3Wrapper {
+  position: absolute;
+  overflow: hidden;
+}
+
+.mol1Wrapper {
+  top: 10px;
+  left: 260px;
+  width: 380px;
+  height: 430px;
+}
+
+.black1Wrapper {
+  top: 10px;
+  left: 645px;
+  width: 380px;
+  height: 430px;
+}
+
+.white1Wrapper {
+  top: 10px;
+  left: 1030px;
+  width: 380px;
+  height: 430px;
+}
+
+.chine3Wrapper {
+  top: 450px;
+  left: 260px;
+  width: 1150px;
+  height: 480px;
+}
+
+.mol1Wrapper::after,
+.black1Wrapper::after,
+.white1Wrapper::after,
+.chine3Wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(178, 169, 156, 0.55);
+  clip-path: inset(0 100% 100% 0);
+  animation: borderFill 2s ease forwards;
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.mol1Wrapper:hover::after,
+.black1Wrapper:hover::after,
+.white1Wrapper:hover::after,
+.chine3Wrapper:hover::after {
+  border-color: rgba(178, 169, 156, 0.95);
+  opacity: 1;
 }
 
 .mol1,
 .black1,
-.white1 {
-  position: absolute;
-  top: 10px;
-  width: 380px;
-  height: 430px;
+.white1,
+.chine3 {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s ease;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.mol1Wrapper:hover .mol1,
+.black1Wrapper:hover .black1,
+.white1Wrapper:hover .white1,
+.chine3Wrapper:hover .chine3 {
+  transition-delay: 0.14s;
+  transform: scale(1.022);
 }
 
 .photoLabel,
@@ -112,26 +184,26 @@
 }
 
 .photoLabel {
-  top: 330px;
+  top: 325px;
   left: 265px;
   z-index: 1;
 }
 
 .photoLabelBlack {
-  top: 330px;
+  top: 325px;
   left: 655px;
   z-index: 1;
 }
 
 .photoLabelWhite {
-  top: 330px;
+  top: 325px;
   left: 1035px;
   z-index: 1;
 }
 
 .photoLabelChine {
   position: absolute;
-  top: 830px;
+  top: 815px;
   left: 265px;
   width: 250px;
   height: 110px;
@@ -153,10 +225,6 @@
   padding: 0;
 }
 
-.mol1 {
-  left: 260px;
-}
-
 .black1 {
   left: 645px;
 }
@@ -166,12 +234,18 @@
 }
 
 .chine3 {
-  position: absolute;
-  left: 260px;
-  top: 450px;
-  width: 1150px;
-  height: 480px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+@keyframes borderFill {
+  from {
+    clip-path: inset(0 100% 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 .experienceIndicatorWrapper {

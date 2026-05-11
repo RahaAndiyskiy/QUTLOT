@@ -11,56 +11,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function Experience() {
   const experienceSectionRef = useRef<HTMLElement | null>(null);
-  const imageRefs = useRef<HTMLImageElement[]>([]);
 
   useEffect(() => {
     if (!experienceSectionRef.current) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: experienceSectionRef.current,
-        pin: true,
-        start: 'top top',
-        end: '+=4000',
-        scrub: true,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        refreshPriority: -1,
-      },
+    const trigger = ScrollTrigger.create({
+      trigger: experienceSectionRef.current,
+      pin: true,
+      start: 'top top',
+      end: '+=900',
+      scrub: true,
+      invalidateOnRefresh: true,
+      refreshPriority: -1,
     });
 
-    const images = imageRefs.current;
-    if (images.length === 4) {
-      gsap.set(images, {
-        filter: 'blur(4px) drop-shadow(0 0 20px rgba(178, 169, 156, 0.75))',
-      });
-
-      tl.to(images[0], {
-        filter: 'blur(0px) drop-shadow(0 0 20px rgba(178, 169, 156, 0.75))',
-        duration: 0.8,
-        ease: 'none',
-      }, 0)
-        .to(images[1], {
-          filter: 'blur(0px) drop-shadow(0 0 20px rgba(178, 169, 156, 0.75))',
-          duration: 0.8,
-          ease: 'none',
-        }, 0.8)
-        .to(images[2], {
-          filter: 'blur(0px) drop-shadow(0 0 20px rgba(178, 169, 156, 0.75))',
-          duration: 0.8,
-          ease: 'none',
-        }, 1.6)
-        .to(images[3], {
-          filter: 'blur(0px) drop-shadow(0 0 20px rgba(178, 169, 156, 0.75))',
-          duration: 0.8,
-          ease: 'none',
-        }, 2.4);
-    }
-
-    return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
-    };
+    return () => trigger.kill();
   }, []);
 
   return (
@@ -90,55 +55,51 @@ export function Experience() {
             CARRIED<br />DAILY
           </span>
         </div>
-        <img
-          ref={(el) => {
-            if (el) imageRefs.current[0] = el;
-          }}
-          src="/Pictures/section%203/mol1.PNG"
-          alt="mol1"
-          className={styles.mol1}
-        />
+        <div className={styles.mol1Wrapper}>
+          <img
+            src="/Pictures/section%203/mol1.PNG"
+            alt="mol1"
+            className={styles.mol1}
+          />
+        </div>
         <div className={styles.photoLabelBlack}>
           <span className={styles.photoLabelText}>FROM MORNING<br />TO NIGHT</span>
         </div>
-        <img
-          ref={(el) => {
-            if (el) imageRefs.current[1] = el;
-          }}
-          src="/Pictures/section%203/black1.PNG"
-          alt="black1"
-          className={styles.black1}
-        />
+        <div className={styles.black1Wrapper}>
+          <img
+            src="/Pictures/section%203/black1.PNG"
+            alt="black1"
+            className={styles.black1}
+          />
+        </div>
         <div className={styles.photoLabelWhite}>
           <span className={styles.photoLabelText}>EVERYDAY FOUNDATION</span>
         </div>
-        <img
-          ref={(el) => {
-            if (el) imageRefs.current[2] = el;
-          }}
-          src="/Pictures/section%203/white1.PNG"
-          alt="white1"
-          className={styles.white1}
-        />
+        <div className={styles.white1Wrapper}>
+          <img
+            src="/Pictures/section%203/white1.PNG"
+            alt="white1"
+            className={styles.white1}
+          />
+        </div>
         <div className={styles.photoLabelChine}>
           <span className={styles.photoLabelText}>
             SECOND NATURE<br />BUILD FOR MOVEMENT
           </span>
         </div>
-        <img
-          ref={(el) => {
-            if (el) imageRefs.current[3] = el;
-          }}
-          src="/Pictures/section%203/chine3.PNG"
-          alt="Chine 3"
-          className={styles.chine3}
-        />
+        <div className={styles.chine3Wrapper}>
+          <img
+            src="/Pictures/section%203/chine3.PNG"
+            alt="Chine 3"
+            className={styles.chine3}
+          />
+        </div>
       </div>
       <div className={styles.experienceIndicatorWrapper}>
         <SectionIndicator
           triggerId="experience-section"
           start="top top"
-          end="+=4000"
+          end="+=700"
         />
       </div>
     </section>

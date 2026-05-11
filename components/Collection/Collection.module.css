@@ -1,6 +1,7 @@
 .collection {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
@@ -10,14 +11,190 @@
 }
 
 .collectionContent {
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #B2A99C;
   text-align: center;
-  padding: 60px;
+  white-space: nowrap;
 }
 
 .collectionTitle {
   margin: 0;
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: 55px;
+  font-weight: 500;
   line-height: 1.02;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.logoBar {
+  width: 100%;
+  height: 360px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.logoBarCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(178, 169, 156, 0.15);
+}
+
+.logoBarCellGraphite {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --blob-x: -95px;
+  --blob-y: 150px;
+}
+
+.logoBarCellNavy {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --blob-x: -95px;
+  --blob-y: 150px;
+}
+
+.logoBarCellOxblood {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --blob-x: -95px;
+  --blob-y: 150px;
+}
+
+.logoBarCell:last-child {
+  border-right: none;
+}
+
+.logoBarImage {
+  width: 180px;
+  height: auto;
+  opacity: 0.15;
+  pointer-events: none;
+  user-select: none;
+}
+
+.logoBarFirstContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.cardAtmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blurShape {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  filter: blur(110px);
+  top: 0;
+  left: 0;
+  transform: translate3d(var(--blob-x), var(--blob-y), 0);
+  will-change: transform;
+}
+
+.blurShapeA {
+  width: 360px;
+  height: 330px;
+  left: -100px;
+  bottom: -150px;
+}
+
+.blurShapeGraphite {
+  background: rgba(180, 168, 154, 0.38);
+}
+
+.blurShapeNavy {
+  background: #2C3641;
+}
+
+.blurShapeOxblood {
+  background: rgba(81, 33, 44, 0.78);
+}
+
+.logoBarImageGraphite {
+  width: 180px;
+  height: 120px;
+  background-color: #4A4B4D;
+  -webkit-mask: url('/logo/QUTLOT Logo 3.svg') center / contain no-repeat;
+  mask: url('/logo/QUTLOT Logo 3.svg') center / contain no-repeat;
+  position: relative;
+  z-index: 1;
+}
+
+.logoBarImageNavy {
+  width: 180px;
+  height: 120px;
+  background-color: #746D63;
+  -webkit-mask: url('/logo/QUTLOT Logo 3.svg') center / contain no-repeat;
+  mask: url('/logo/QUTLOT Logo 3.svg') center / contain no-repeat;
+}
+
+.logoBarImageOxblood {
+  width: 180px;
+  height: 120px;
+  background-color: #92765A;
+  -webkit-mask: url('/logo/QUTLOT Logo 3.svg') center / contain no-repeat;
+  mask: url('/logo/QUTLOT Logo 3.svg') center / contain no-repeat;
+}
+
+.logoBarCaption {
+  margin: 0;
+  width: 100%;
+  color: #4A4B4D;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.logoBarCaptionGraphite {
+  transform: translateX(6px);
+}
+
+.logoBarCaptionNavy {
+  color: #746D63;
+  transform: translateX(6px);
+}
+
+.logoBarCaptionOxblood {
+  color: #92765A;
+  transform: translateX(6px);
+}
+.collectionFooterText {
+  position: absolute;
+  left: 50%;
+  bottom: 3.5rem;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #B2A99C;
+  font-size: 30px;
+  line-height: 1.5;
+  font-weight: 300;
+  letter-spacing: 0.08em;  text-transform: uppercase;  max-width: 480px;
+  white-space: pre-line;
 }

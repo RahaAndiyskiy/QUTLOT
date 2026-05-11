@@ -133,7 +133,7 @@ export function About() {
         trigger: aboutSectionRef.current,
         pin: true,
         start: 'top top',
-        end: '+=6000',
+        end: '+=4000',
         scrub: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
@@ -172,7 +172,6 @@ export function About() {
       .to(textCards[5], { opacity: 1, duration: 0.3, ease: 'none' }, 4.9)
       .to(uwLineSenaryRef.current, { strokeDashoffset: 0, duration: 0.4, ease: 'none' }, 5.0)
       .to(uwDotSenaryRef.current, { opacity: 1, scale: 1, duration: 0.15, ease: 'none' }, 5.2)
-      .to([textCards[5], uwLineSenaryRef.current, uwDotSenaryRef.current], { opacity: 0, duration: 0.3, ease: 'none' }, 5.7)
       .to(images[0], { opacity: 0, duration: 0.3, ease: 'none' }, 1.5)
       .to(images[1], { opacity: 1, duration: 0.3, ease: 'none' }, 1.8)
       .to(images[1], { opacity: 0, duration: 0.3, ease: 'none' }, 2.85)
